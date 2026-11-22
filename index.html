@@ -20,6 +20,8 @@ h2{font-size:clamp(28px,4vw,44px);line-height:1.1;font-weight:800;letter-spacing
 .dark .sub{color:#b8b8b8}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:#000;font-weight:700;font-size:14px;padding:15px 28px;border-radius:999px;border:0;cursor:pointer;transition:.25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(209,255,0,.35)}
+.btn.quote{background:#25D366;color:#fff}
+.btn.quote:hover{box-shadow:0 10px 24px rgba(37,211,102,.4)}
 .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
 .btn.ghost:hover{background:#fff;color:#000;box-shadow:none}
 .btn.black{background:#000;color:var(--lime)}
@@ -163,6 +165,28 @@ footer b{color:#fff}
  section{padding:64px 0}
  .card{flex-basis:280px}
 }
+
+.right{display:flex;align-items:center;gap:12px}
+.lang{margin-left:0}
+.burger{display:none;width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:none;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger span{display:block;width:18px;height:2px;background:#fff;border-radius:2px;transition:.25s}
+nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open .burger span:nth-child(2){opacity:0}
+nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){
+ nav .wrap{height:64px;padding:0 16px}
+ .logo{font-size:17px}
+ .burger{display:flex}
+ .menu{position:absolute;top:64px;left:0;right:0;background:rgba(13,13,13,.97);flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px;display:none;border-bottom:1px solid rgba(255,255,255,.1)}
+ nav.open .menu{display:flex}
+ .menu a:not(.btn){display:block;padding:14px 4px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.08)}
+ .hero .wrap{padding-bottom:56px;padding-top:110px}
+ .hero p{font-size:16px}
+ .hero .cta{flex-direction:column}
+ .hero .cta .btn{width:100%;justify-content:center;white-space:nowrap}
+ .hero .wrap{padding-bottom:84px}
+ .wa{width:50px;height:50px;font-size:24px;right:14px;bottom:14px}
+}
 </style>
 </head>
 <body>
@@ -172,9 +196,8 @@ footer b{color:#fff}
   <a class="logo" href="#">Fitness<b>Projects</b>360</a>
   <div class="menu">
    <a href="#" data-i="n1">Inicio</a><a href="#catalogo" data-i="n2">Catálogo</a><a href="#proyectos" data-i="n3">Servicios</a><a href="#contacto" data-i="n4">Contacto</a>
-   <a class="btn" style="padding:10px 20px;font-size:13px" href="#contacto" data-i="navcta">Solicitar presupuesto</a>
-   <div class="lang"><button data-l="es" class="on">ES</button><button data-l="en">EN</button><button data-l="el">EL</button></div>
-  </div>
+   </div>
+  <div class="right"><div class="lang"><button data-l="es" class="on">ES</button><button data-l="en">EN</button><button data-l="el">EL</button></div><button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button></div>
  </div>
 </nav>
 
@@ -186,7 +209,7 @@ footer b{color:#fff}
   <h1><span data-i="h1a">Del Home Gym al gimnasio profesional.</span> <em data-i="h1b">Un solo proveedor.</em></h1>
   <p data-i="hp">Cardio, fuerza, multiestaciones y proyectos llave en mano para residencias, hoteles, comunidades y gimnasios en toda Chipre.</p>
   <div class="cta">
-   <a class="btn" href="#contacto" data-i="c1">Solicitar presupuesto →</a>
+   <a class="btn quote" href="#contacto" data-i="c1">Solicitar presupuesto →</a>
    <a class="btn ghost" href="#catalogo" data-i="c2">Ver catálogo</a>
   </div>
  </div>
@@ -208,7 +231,7 @@ footer b{color:#fff}
  <div class="wrap">
   <div class="head">
    <div><div class="eyebrow" data-i="e1">Catálogo</div><h2 data-i="t1">Todo el equipamiento que tu proyecto necesita</h2></div>
-   <a class="btn black" href="#contacto" data-i="c1">Solicitar presupuesto →</a>
+   <a class="btn quote" href="#contacto" data-i="c1">Solicitar presupuesto →</a>
   </div>
   <div class="caps">
    <a class="cap" href="#contacto"><img src="cardio1.jpeg" alt="Cardio"><div><h3 data-i="k1">Cardio</h3><p data-i="k1d">Cintas, elípticas, bicicletas y climbers.</p><span class="arr" data-i="more">Pedir información →</span></div></a>
@@ -242,9 +265,9 @@ footer b{color:#fff}
    <div><div class="eyebrow" data-i="e3">Packs por tipo de proyecto</div><h2 data-i="t3">Elige tu punto de partida</h2><p class="sub" data-i="d3">Cada pack se adapta a tu espacio y presupuesto. Sin precios cerrados: te preparamos una propuesta a medida.</p></div>
   </div>
   <div class="packs">
-   <div class="pack"><div class="ph"><img src="profesional gimnasio.jpg" alt=""><span data-i="b1">Comunidades</span></div><div class="b"><h3 data-i="m1">Pack Comunidad de vecinos</h3><p data-i="m1d">Sala fitness funcional y duradera para urbanizaciones y residenciales.</p><ul><li data-i="m1a">Cardio + fuerza esencial</li><li data-i="m1b">Uso intensivo y bajo mantenimiento</li><li data-i="m1c">Instalación incluida</li></ul><a class="btn" href="#contacto" data-i="c1">Solicitar presupuesto →</a></div></div>
-   <div class="pack"><div class="ph"><img src="Hotel gym.jpeg" alt=""><span data-i="b2">Hoteles</span></div><div class="b"><h3 data-i="m2">Pack Hotel</h3><p data-i="m2d">Gimnasio de huéspedes con imagen premium y equipamiento fiable.</p><ul><li data-i="m2a">Diseño y distribución del espacio</li><li data-i="m2b">Máquinas de alto rendimiento</li><li data-i="m2c">Servicio técnico y garantía</li></ul><a class="btn" href="#contacto" data-i="c1">Solicitar presupuesto →</a></div></div>
-   <div class="pack"><div class="ph"><img src="Pack Home Gym - THE PRIVATE SANCTUARY.webp" alt=""><span data-i="b3">Home Gym</span></div><div class="b"><h3 data-i="m3">Pack Home Gym</h3><p data-i="m3d">Tu santuario privado de entrenamiento, a la medida de tu casa.</p><ul><li data-i="m3a">Selección según tus objetivos</li><li data-i="m3b">Máquinas compactas y silenciosas</li><li data-i="m3c">Montaje llave en mano</li></ul><a class="btn" href="#contacto" data-i="c1">Solicitar presupuesto →</a></div></div>
+   <div class="pack"><div class="ph"><img src="profesional gimnasio.jpg" alt=""><span data-i="b1">Comunidades</span></div><div class="b"><h3 data-i="m1">Pack Comunidad de vecinos</h3><p data-i="m1d">Sala fitness funcional y duradera para urbanizaciones y residenciales.</p><ul><li data-i="m1a">Cardio + fuerza esencial</li><li data-i="m1b">Uso intensivo y bajo mantenimiento</li><li data-i="m1c">Instalación incluida</li></ul><a class="btn quote" href="#contacto" data-i="c1">Solicitar presupuesto →</a></div></div>
+   <div class="pack"><div class="ph"><img src="Hotel gym.jpeg" alt=""><span data-i="b2">Hoteles</span></div><div class="b"><h3 data-i="m2">Pack Hotel</h3><p data-i="m2d">Gimnasio de huéspedes con imagen premium y equipamiento fiable.</p><ul><li data-i="m2a">Diseño y distribución del espacio</li><li data-i="m2b">Máquinas de alto rendimiento</li><li data-i="m2c">Servicio técnico y garantía</li></ul><a class="btn quote" href="#contacto" data-i="c1">Solicitar presupuesto →</a></div></div>
+   <div class="pack"><div class="ph"><img src="Pack Home Gym - THE PRIVATE SANCTUARY.webp" alt=""><span data-i="b3">Home Gym</span></div><div class="b"><h3 data-i="m3">Pack Home Gym</h3><p data-i="m3d">Tu santuario privado de entrenamiento, a la medida de tu casa.</p><ul><li data-i="m3a">Selección según tus objetivos</li><li data-i="m3b">Máquinas compactas y silenciosas</li><li data-i="m3c">Montaje llave en mano</li></ul><a class="btn quote" href="#contacto" data-i="c1">Solicitar presupuesto →</a></div></div>
   </div>
  </div>
 </section>
@@ -310,7 +333,7 @@ footer b{color:#fff}
   <h2 data-i="t7">¿Hablamos de tu proyecto?</h2>
   <p data-i="d7">Cuéntanos qué necesitas y te enviamos una propuesta a medida, sin compromiso.</p>
   <div class="row">
-   <a class="btn black" href="https://wa.me/35794312065" data-i="cw">Escribir por WhatsApp</a>
+   <a class="btn quote" href="https://wa.me/35794312065" data-i="cw">Escribir por WhatsApp</a>
    <a class="btn" style="background:#fff" href="mailto:info@fitnessprojects360.com" data-i="ce">Enviar un email</a>
   </div>
  </div>
@@ -323,7 +346,7 @@ footer b{color:#fff}
  </div>
 </footer>
 
-<a class="wa" href="https://wa.me/35794312065" aria-label="WhatsApp">💬</a>
+<a class="wa" href="https://wa.me/35794312065" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <div class="lb" id="lb"><img alt=""></div>
 
 <script>
@@ -342,6 +365,8 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dat
 let sv='es';try{sv=localStorage.getItem('fp360_lang')||'es'}catch(e){}
 setLang(sv);
 
+document.getElementById('burger').onclick=()=>document.querySelector('nav').classList.toggle('open');
+document.querySelectorAll('.menu a').forEach(a=>a.onclick=()=>document.querySelector('nav').classList.remove('open'));
 // marquee
 const words=["Binom Advanced","Cardio","Fuerza","Multiestaciones","Home Gym","Hoteles","Comunidades","Gimnasios Profesionales","Limassol","Nicosia","Larnaca","Famagusta","Paphos"];
 const tr=document.getElementById('track');
