@@ -476,11 +476,11 @@ tr.innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
 // ---- Slider catálogo completo ----
 // Las imágenes están en el servidor de Binom: se prueba directa -> proxy -> aviso con el nombre
 (function(){
-  const imgs=document.querySelectorAll('#cTrack img[data-src]');
+  const imgs=document.querySelectorAll('#cTrack img[data-src]');let failed=0;
   imgs.forEach(img=>{
     const url=img.dataset.src; let step=0;
     const tries=[url,'https://images.weserv.nl/?url='+encodeURIComponent(url.replace(/^https?:\/\//,''))];
-    img.onerror=()=>{ step++; if(step<tries.length){img.src=tries[step];} else {img.style.display='none';img.closest('.ci').classList.add('noimg');} };
+    img.onerror=()=>{ step++; if(step<tries.length){img.src=tries[step];} else {img.style.display='none';img.closest('.ci').classList.add('noimg');failed++;if(failed>=imgs.length){document.getElementById('catalogo-completo').style.display='none';}} };
     img.referrerPolicy='no-referrer';
     img.src=tries[0];
   });
